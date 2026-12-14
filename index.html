@@ -294,20 +294,45 @@
     .reveal { opacity: 1; transform: none; }
   }
 
-  /* ===== MOBILE FIXES v2 ===== */
+  /* ===== MOBILE FIXES v3 ===== */
   html { -webkit-text-size-adjust: 100%; }
 
-  .hero { height: auto; min-height: 100vh; min-height: 100svh; }
-
   @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; padding: 90px 0 110px; gap: 20px; }
-    .photo-panel { order: -1; align-self: center; justify-self: center; text-align: center; }
-    .photo-panel img {
-      max-width: 230px; margin: 0 auto;
-      mix-blend-mode: normal; /* mas safe sa FB/in-app browser */
+    .hero {
+      height: auto !important;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: visible !important;
+      padding-top: 64px;
     }
-    .hero-intro { max-width: 100%; }
-    section { padding: 44px 0; }
+
+    /* marquee dili na mo-float, mosunod na lang sa ubos */
+    .marquee {
+      position: relative !important;
+      margin-top: 24px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr !important;
+      padding: 24px 0 8px !important;
+      gap: 16px;
+    }
+
+    /* photo mo-una sa ibabaw, sulod sa first screen */
+    .photo-panel {
+      order: -1;
+      justify-self: center;
+      align-self: center;
+      text-align: center;
+    }
+    .photo-panel img {
+      width: auto !important;
+      max-width: 70vw !important;
+      max-height: 32vh;
+      max-height: 32svh;
+      margin: 0 auto;
+      mix-blend-mode: normal !important;
+    }
   }
 
   @media (max-width: 560px) {
@@ -315,15 +340,16 @@
     nav .container { height: 60px; }
     .hero { padding-top: 60px; }
     .hero-name .outline,
-    .hero-name .solid { font-size: clamp(56px, 20vw, 90px); }
+    .hero-name .solid { font-size: clamp(52px, 18vw, 84px); }
     .mono { font-size: 10px; }
+    .hero-intro { font-size: 14px; max-width: 100%; }
     .btn, .btn-hire { padding: 14px 18px; }
     .marquee-item { font-size: 9px; padding: 0 14px; }
+    section { padding: 44px 0; }
     .s-desc { max-width: 100%; }
     .project { padding: 16px; }
     .project h3 { font-size: 32px; }
     .social { width: 48px; height: 48px; }
-    .info-card .value { word-break: break-word; }
   }
 </style>
 </head>
